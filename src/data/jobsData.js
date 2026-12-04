@@ -1,5 +1,47 @@
 export const jobsData = [
   {
+    id: 'job-021',
+    title: 'Soldador / Operario Metalúrgico',
+    company: 'Industrias de Plegados Arrecifes S.A.',
+    category: 'Industria / Producción',
+    type: 'Tiempo completo',
+    modality: 'Presencial',
+    description: 'Industrias de Plegados Arrecifes S.A. busca Soldador / Operario Metalúrgico para el armado de piezas para el transporte de carga. También podés comunicarte al teléfono 2478 503351.',
+    responsibilities: [
+      'Armado de piezas para el transporte de carga.',
+    ],
+    requirements: [
+      'Compromiso y responsabilidad.',
+      'Interpretación de planos.',
+      'Conocimiento de soldadura.',
+      'Capacidad de trabajar en equipo.',
+    ],
+    schedule: null,
+    location: 'Arrecifes',
+    applyVia: 'mailto:ventas@iplear.com?subject=Postulación%20-%20Soldador%20/%20Operario%20Metalúrgico',
+  },
+  {
+    id: 'job-020',
+    title: 'Plegador / Operario Metalúrgico',
+    company: 'Industrias de Plegados Arrecifes S.A.',
+    category: 'Industria / Producción',
+    type: 'Tiempo completo',
+    modality: 'Presencial',
+    description: 'Industrias de Plegados Arrecifes S.A. busca Plegador / Operario Metalúrgico para tareas de corte y plegado de chapas. También podés comunicarte al teléfono 2478 503351.',
+    responsibilities: [
+      'Corte y plegado de chapas.',
+    ],
+    requirements: [
+      'Compromiso y responsabilidad.',
+      'Interpretación de planos.',
+      'Manejo de elementos de medición.',
+      'Capacidad de trabajar en equipo.',
+    ],
+    schedule: null,
+    location: 'Arrecifes',
+    applyVia: 'mailto:ventas@iplear.com?subject=Postulación%20-%20Plegador%20/%20Operario%20Metalúrgico',
+  },
+  {
     id: 'job-019',
     title: 'Coordinador Técnico',
     company: 'SELUCOM',
