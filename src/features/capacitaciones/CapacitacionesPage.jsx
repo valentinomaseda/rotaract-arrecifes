@@ -438,6 +438,76 @@ const UpcomingTalk = ({ cap }) => {
 };
 
 /* ─────────────────────────────────────────────────────────────
+   Grabación de la charla (Google Drive)
+   Muestra una portada liviana y recién carga el reproductor de
+   Drive cuando el usuario hace clic en "play".
+───────────────────────────────────────────────────────────── */
+const getDriveFileId = (url) => url?.match(/\/file\/d\/([^/?#]+)/)?.[1] ?? null;
+
+const TalkVideo = ({ cap }) => {
+  const [playing, setPlaying] = useState(false);
+  const fileId = getDriveFileId(cap.videoUrl);
+  if (!fileId) return null;
+
+  return (
+    <div>
+      <p className="font-montserrat text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+        Grabación del encuentro
+      </p>
+      {/* El reproductor de Drive necesita más alto que 16:9 (barra superior + controles);
+          4:3 es la proporción que usa Drive en su propio código de inserción. */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-black shadow-lg">
+        {playing ? (
+          <iframe
+            src={`https://drive.google.com/file/d/${fileId}/preview`}
+            title={`Grabación: ${cap.topic}`}
+            className="absolute inset-0 w-full h-full"
+            allow="autoplay; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-cranberry"
+            aria-label={`Reproducir grabación de ${cap.topic}`}
+          >
+            {cap.speakerPhoto && (
+              <img
+                src={cap.speakerPhoto}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-40"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" aria-hidden="true" />
+            <span className="relative z-10 flex items-center justify-center w-16 h-16 rounded-full bg-cranberry text-white shadow-xl shadow-cranberry/40 group-hover:scale-110 transition-transform duration-300">
+              <svg className="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span className="relative z-10 font-montserrat text-sm font-semibold text-white">
+              Ver la charla completa
+            </span>
+          </button>
+        )}
+      </div>
+      <a
+        href={cap.videoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-flex items-center gap-1 font-montserrat text-xs text-gray-400 hover:text-cranberry transition-colors"
+      >
+        ¿No se reproduce? Abrila en Google Drive
+        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </div>
+  );
+};
+
+/* ─────────────────────────────────────────────────────────────
    Modal deslizante: detalle de charla pasada
 ───────────────────────────────────────────────────────────── */
 const PastTalkDetailModal = ({ cap, onClose }) => {
@@ -530,6 +600,9 @@ const PastTalkDetailModal = ({ cap, onClose }) => {
 
         {/* Cuerpo scrollable */}
         <div className="flex-grow px-7 py-6 space-y-6">
+          {/* Grabación */}
+          {cap.videoUrl && <TalkVideo cap={cap} />}
+
           {/* Resumen */}
           {cap.summary && (
             <div>
@@ -622,6 +695,14 @@ const PastTalkCard = ({ cap, index, onOpen }) => {
         <div className="flex items-center gap-1.5 text-gray-400 text-sm font-montserrat mb-4">
           <CalendarIcon />
           <span className="capitalize">{formatDateShort(cap.date)}</span>
+          {cap.videoUrl && (
+            <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-cranberry/10 px-2 py-0.5 text-xs font-semibold text-cranberry">
+              <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Grabación
+            </span>
+          )}
         </div>
 
         {/* Resumen escueto (2 líneas) */}

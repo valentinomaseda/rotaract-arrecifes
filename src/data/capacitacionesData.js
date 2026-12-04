@@ -6,6 +6,8 @@
  *   - summary (para charlas pasadas): breve descripción de lo que se vio
  *   - keyTakeaways (para charlas pasadas): array de puntos aprendidos
  *   - attendees (para charlas pasadas): cantidad de asistentes
+ *   - videoUrl (opcional, para charlas pasadas): link de Google Drive a la grabación
+ *     (el archivo debe estar compartido como "Cualquier persona con el enlace")
  */
 
 
@@ -106,13 +108,13 @@ En el marco de nuestro Ciclo de Capacitaciones, tuvimos el enorme honor de recib
   {
     id: 'cap-003',
     edition: 3,
-    status: 'upcoming',
+    status: 'past',
     topic: 'Basta de “¿qué subo hoy?”: estrategia y planificación de contenidos para emprendedores',
     tagline: 'Estrategia y planificación de contenidos para emprendedores',
     description:
       `¿Cuántas veces abriste Instagram para publicar algo de tu emprendimiento y te quedaste mirando la pantalla sin saber qué subir? Improvisar todos los días agota y rara vez trae resultados.
 
-En este encuentro vamos a trabajar junto a Flor Sales Mayer —mentora de emprendedores, creadora del Método Flor y fundadora de KROV STUDIO— para dejar de publicar por compromiso y empezar a armar una comunicación con sentido, orden y objetivos claros.`,
+En este encuentro trabajamos junto a Flor Sales Mayer —mentora de emprendedores, creadora del Método Flor y fundadora de KROV STUDIO— para dejar de publicar por compromiso y empezar a armar una comunicación con sentido, orden y objetivos claros.`,
     speaker: 'Flor Sales Mayer',
     speakerPhoto: '/images/oradores/flor.jpeg',
     speakerBio:
@@ -124,7 +126,25 @@ A través de sus programas de formación, mentorías y su academia digital, acom
     platform: 'Google Meet',
     area: 'Marketing y Emprendedurismo',
     votedFirst: false,
-    registrationLink: 'https://forms.gle/xo34hqDap7BAJa2V9',
+    videoUrl: 'https://drive.google.com/file/d/1H2Ezj3xSuw-X85Vi4tKdPXE1tMyryVbA/view?usp=sharing',
+    summary:
+      `En el tercer encuentro del Ciclo de Capacitaciones, Flor Sales Mayer —mentora de emprendedores y fundadora de KROV STUDIO— compartió un método de diez pasos para dejar de improvisar en redes y planificar contenidos con estrategia: desde definir la propuesta de valor y las metas hasta armar un calendario mensual de publicaciones. El encuentro incluyó la revisión en vivo de un perfil de Instagram, consejos de visibilidad para organizaciones sin fines de lucro como Rotaract y una mentoría abierta sobre cómo superar el miedo a empezar y sostener la constancia frente a los obstáculos.`,
+    keyTakeaways: [
+      'La mentalidad es la base de todo emprendimiento: sin ella, cualquier proyecto corre riesgo de colapsar.',
+      'Paso 1 – Propuesta de valor: definir en una sola frase qué ofrecés, a quién y para qué.',
+      'Paso 2 – Metas: fijar objetivos a corto plazo (1 a 3 meses), específicos, medibles, alcanzables, realistas y con plazo definido (SMART).',
+      'Pasos 3 y 4 – Cliente ideal y preguntas frecuentes: no hablarle a todo el mundo y convertir las 5 dudas más comunes de tus clientes en publicaciones.',
+      'Paso 5 – Los cuatro pilares de contenido: educar, conectar, mostrar y vender, con al menos tres ideas para cada uno.',
+      'Filmar todo el proceso de trabajo permite reutilizar el material con voces en off o recortes, sin necesidad de ediciones complejas.',
+      'Paso 6 – Diferencial: registrar por qué te eligen tus clientes a partir de sus propios comentarios.',
+      'Paso 7 – Identidad de marca: elegir tres palabras que te definan y traducirlas en decisiones visuales concretas (colores, tramas, personajes).',
+      'Paso 8 – Confianza: mostrarse y atravesar la incomodidad genera confianza genuina; las historias constantes son el principal canal de conexión y ventas.',
+      'Paso 9 – Tiempo: calcular de forma realista cuántas horas por semana podés dedicarle al contenido; una frecuencia sostenible es de 3 publicaciones semanales más historias.',
+      'Paso 10 – Calendario: organizar el mes en una grilla con unas 12 ideas y programar con anticipación usando herramientas gratuitas como Notion, Canva, CapCut o Meta Business Suite.',
+      'En el perfil: fijar un reel o carrusel que explique quién sos y qué hacés, reducir las historias destacadas a 4 o 5 y cerrar cada secuencia de historias con un llamado a la acción.',
+      'Para organizaciones sin fines de lucro: mostrar el detrás de escena, usar cajitas de preguntas y encuestas, y comunicar desde un tono cercano y juvenil.',
+      'Equivocarse es parte del proceso: no hay que darle lugar a las voces negativas, propias o ajenas, y sostener la constancia con acciones concretas.',
+    ],
     attendees: null,
   },
 ];
