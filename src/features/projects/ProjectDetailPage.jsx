@@ -580,6 +580,38 @@ const ServiceHighlightCard = ({ highlight }) => (
   </div>
 );
 
+// ── Reproductor de video del proyecto (soporta formato vertical 9:16) ──
+const ProjectVideo = ({ video, title }) => (
+  <div
+    className="relative rounded-2xl overflow-hidden shadow-xl flex items-center justify-center p-4 sm:p-6"
+    style={{ background: 'linear-gradient(135deg, #14532d 0%, #166534 50%, #16a34a 100%)' }}
+  >
+    {/* Patrón de puntos decorativo */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px)',
+        backgroundSize: '28px 28px',
+      }}
+    />
+    <video
+      className={`relative z-10 rounded-xl shadow-2xl bg-black w-full ${
+        video.vertical ? 'aspect-[9/16]' : 'aspect-video'
+      }`}
+      style={video.vertical ? { maxWidth: 'min(400px, 45vh)' } : undefined}
+      src={video.src}
+      poster={video.poster}
+      controls
+      playsInline
+      preload="metadata"
+      aria-label={`Video del proyecto: ${title}`}
+    >
+      Tu navegador no soporta la reproducción de video.
+    </video>
+  </div>
+);
+
 export const ProjectDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -656,7 +688,10 @@ export const ProjectDetailPage = () => {
 
             {/* Galería / Video */}
             <div className="lg:col-span-7">
-              {project.videoPlaceholder ? (
+              {project.video ? (
+                /* ─ Video del proyecto ocupa el slot de la galería ─ */
+                <ProjectVideo video={project.video} title={project.title} />
+              ) : project.videoPlaceholder ? (
                 /* ─ Video placeholder ocupa el slot de la galería ─ */
                 <div className="space-y-4">
                   <div style={{
