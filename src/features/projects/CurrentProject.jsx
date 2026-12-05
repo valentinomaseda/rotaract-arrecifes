@@ -126,7 +126,8 @@ const PROJECTS = [
       { value: 'Medio Ambiente', label: 'Área' },
     ],
     cta: {
-      href: 'https://drive.google.com/file/d/1sWJZDwZ3C59xsntAB4VdBAK4M1R56G-Z/view',
+      href: '/proyectos/colilleros',
+      internal: true,
       label: 'Conocé más del proyecto',
       ariaLabel: 'Saber más sobre Tu Huella, No Tu Colilla',
       icon: (
