@@ -346,120 +346,218 @@ const Lightbox = ({ images, startIndex, onClose }) => {
   );
 };
 
-/* ── Galería con lightbox ── */
-const GalleryView = ({ images, title }) => {
+/* ── Galería con lightbox (soporta video opcional como primer elemento) ── */
+const GalleryView = ({ images = [], video = null, title }) => {
+  const items = [
+    ...(video ? [{ type: 'video', video }] : []),
+    ...images.map((src, idx) => ({ type: 'image', src, imageIndex: idx })),
+  ];
   const [active, setActive] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const prev = useCallback(() => setActive((p) => (p - 1 + images.length) % images.length), [images.length]);
-  const next = useCallback(() => setActive((p) => (p + 1) % images.length), [images.length]);
+  const prev = useCallback(() => setActive((p) => (p - 1 + items.length) % items.length), [items.length]);
+  const next = useCallback(() => setActive((p) => (p + 1) % items.length), [items.length]);
 
   const { handlers, isSwipingRef } = useSwipe({
     onSwipeLeft: next,
     onSwipeRight: prev,
   });
 
+  if (items.length === 0) return null;
+
+  const currentItem = items[active] ?? items[0];
+  const isVerticalStage = Boolean(video?.vertical);
+  const activeImageIndex = currentItem.type === 'image' ? currentItem.imageIndex : 0;
+
   return (
     <>
       <div className="space-y-4">
-        {/* Imagen principal — clickeable para abrir lightbox, deslizable para cambiar foto */}
-        <div
-          className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-xl bg-gray-100 group select-none"
-          style={{ cursor: 'zoom-in', touchAction: 'pan-y' }}
-          {...handlers}
-          onClick={(e) => {
-            if (isSwipingRef.current) {
-              e.stopPropagation();
-              return;
-            }
-            setLightboxOpen(true);
-          }}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && setLightboxOpen(true)}
-          aria-label="Ampliar imagen"
-        >
-          <img
-            key={active}
-            src={images[active]}
-            alt={`${title} - foto ${active + 1}`}
-            className="w-full h-full object-cover animate-fade-in transition-transform duration-500 group-hover:scale-[1.02] pointer-events-none"
-          />
+        {/* Elemento principal: video o imagen */}
+        {currentItem.type === 'video' ? (
+          <div
+            className="relative rounded-2xl overflow-hidden shadow-xl flex items-center justify-center p-4 sm:p-6"
+            style={{ background: 'linear-gradient(135deg, #14532d 0%, #166534 50%, #16a34a 100%)' }}
+          >
+            {/* Patrón de puntos decorativo */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px)',
+                backgroundSize: '28px 28px',
+              }}
+            />
+            <video
+              className={`relative z-10 rounded-xl shadow-2xl bg-black w-full ${
+                currentItem.video.vertical ? 'aspect-[9/16]' : 'aspect-video'
+              }`}
+              style={currentItem.video.vertical ? { maxWidth: 'min(400px, 45vh)' } : undefined}
+              src={currentItem.video.src}
+              poster={currentItem.video.poster}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={`Video del proyecto: ${title}`}
+            >
+              Tu navegador no soporta la reproducción de video.
+            </video>
 
-          {/* Badge indicador de deslizamiento en mobile */}
-          {images.length > 1 && (
-            <div className="md:hidden absolute top-3 left-3 z-10 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-montserrat flex items-center gap-1.5 pointer-events-none">
-              <svg className="w-3.5 h-3.5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h8M8 12h8M8 17h8" />
-              </svg>
-              Deslizá para cambiar
-            </div>
-          )}
-
-          {/* Ícono de lupa al hover */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 pointer-events-none">
-            <div className="w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg">
-              <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0zm0 0v.01M11 8v6M8 11h6" />
-              </svg>
-            </div>
+            {/* Flechas internas */}
+            {items.length > 1 && (
+              <>
+                <button
+                  onClick={prev}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-700 hover:text-cranberry border border-transparent hover:border-cranberry transition-all duration-200 z-20 cursor-pointer"
+                  aria-label="Elemento anterior"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button
+                  onClick={next}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-700 hover:text-cranberry border border-transparent hover:border-cranberry transition-all duration-200 z-20 cursor-pointer"
+                  aria-label="Siguiente elemento"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </>
+            )}
           </div>
+        ) : (
+          /* Imagen principal — clickeable para abrir lightbox, deslizable para cambiar */
+          <div
+            className={
+              isVerticalStage
+                ? 'relative rounded-2xl overflow-hidden shadow-xl flex items-center justify-center p-4 sm:p-6 group select-none'
+                : 'relative w-full aspect-video rounded-2xl overflow-hidden shadow-xl bg-gray-100 group select-none'
+            }
+            style={{
+              cursor: 'zoom-in',
+              touchAction: 'pan-y',
+              ...(isVerticalStage ? { background: 'linear-gradient(135deg, #14532d 0%, #166534 50%, #16a34a 100%)' } : {}),
+            }}
+            {...handlers}
+            onClick={(e) => {
+              if (isSwipingRef.current) {
+                e.stopPropagation();
+                return;
+              }
+              setLightboxOpen(true);
+            }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && setLightboxOpen(true)}
+            aria-label="Ampliar imagen"
+          >
+            {isVerticalStage && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
+              />
+            )}
+            <img
+              key={active}
+              src={currentItem.src}
+              alt={`${title} - foto ${activeImageIndex + 1}`}
+              className={
+                isVerticalStage
+                  ? 'relative z-10 w-full aspect-[9/16] object-cover rounded-xl shadow-2xl animate-fade-in transition-transform duration-500 group-hover:scale-[1.02] pointer-events-none'
+                  : 'w-full h-full object-cover animate-fade-in transition-transform duration-500 group-hover:scale-[1.02] pointer-events-none'
+              }
+              style={isVerticalStage ? { maxWidth: 'min(400px, 45vh)' } : undefined}
+            />
 
-          {/* Flechas internas */}
-          {images.length > 1 && (
-            <>
-              <button
-                onClick={(e) => { e.stopPropagation(); prev(); }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-700 hover:text-cranberry border border-transparent hover:border-cranberry transition-all duration-200 z-10"
-                aria-label="Foto anterior"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
-              </button>
-              <button
-                onClick={(e) => { e.stopPropagation(); next(); }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-700 hover:text-cranberry border border-transparent hover:border-cranberry transition-all duration-200 z-10"
-                aria-label="Foto siguiente"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-              </button>
-
-              {/* Indicador */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-                {images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={(e) => { e.stopPropagation(); setActive(i); }}
-                    className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'bg-white w-5' : 'bg-white/50 w-2'}`}
-                    aria-label={`Ir a foto ${i + 1}`}
-                  />
-                ))}
+            {/* Badge indicador de deslizamiento en mobile */}
+            {items.length > 1 && (
+              <div className="md:hidden absolute top-3 left-3 z-10 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-montserrat flex items-center gap-1.5 pointer-events-none">
+                <svg className="w-3.5 h-3.5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h8M8 12h8M8 17h8" />
+                </svg>
+                Deslizá para cambiar
               </div>
-            </>
-          )}
-        </div>
+            )}
+
+            {/* Ícono de lupa al hover */}
+            <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 pointer-events-none">
+              <div className="w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0zm0 0v.01M11 8v6M8 11h6" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Flechas internas */}
+            {items.length > 1 && (
+              <>
+                <button
+                  onClick={(e) => { e.stopPropagation(); prev(); }}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-700 hover:text-cranberry border border-transparent hover:border-cranberry transition-all duration-200 z-20 cursor-pointer"
+                  aria-label="Foto anterior"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button
+                  onClick={(e) => { e.stopPropagation(); next(); }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-700 hover:text-cranberry border border-transparent hover:border-cranberry transition-all duration-200 z-20 cursor-pointer"
+                  aria-label="Foto siguiente"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+                </button>
+
+                {/* Indicador */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                  {items.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={(e) => { e.stopPropagation(); setActive(i); }}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === active ? 'bg-white w-5' : 'bg-white/50 w-2'}`}
+                      aria-label={`Ir a elemento ${i + 1}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
 
         {/* Thumbnails */}
-        <div className="flex gap-3 overflow-x-auto pb-1">
-          {images.map((src, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              className={`flex-none w-20 h-14 rounded-xl overflow-hidden border-2 transition-all duration-200 ${
-                i === active ? 'border-cranberry shadow-md' : 'border-transparent opacity-60 hover:opacity-100'
-              }`}
-              aria-label={`Ver foto ${i + 1}`}
-            >
-              <img src={src} alt="" className="w-full h-full object-cover" />
-            </button>
-          ))}
-        </div>
+        {items.length > 1 && (
+          <div className="flex gap-3 overflow-x-auto pb-1">
+            {items.map((item, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                className={`relative flex-none w-20 h-14 rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-pointer ${
+                  i === active ? 'border-cranberry shadow-md' : 'border-transparent opacity-60 hover:opacity-100'
+                }`}
+                aria-label={item.type === 'video' ? 'Ver video' : `Ver foto ${item.imageIndex + 1}`}
+              >
+                {item.type === 'video' ? (
+                  <>
+                    <img src={item.video.poster} alt="" className="w-full h-full object-cover" />
+                    <span className="absolute inset-0 bg-black/35 flex items-center justify-center">
+                      <svg className="w-6 h-6 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </>
+                ) : (
+                  <img src={item.src} alt="" className="w-full h-full object-cover" />
+                )}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Lightbox */}
-      {lightboxOpen && (
+      {/* Lightbox (solo imágenes) */}
+      {lightboxOpen && images.length > 0 && (
         <Lightbox
           images={images}
-          startIndex={active}
+          startIndex={activeImageIndex}
           onClose={() => setLightboxOpen(false)}
         />
       )}
@@ -580,38 +678,6 @@ const ServiceHighlightCard = ({ highlight }) => (
   </div>
 );
 
-// ── Reproductor de video del proyecto (soporta formato vertical 9:16) ──
-const ProjectVideo = ({ video, title }) => (
-  <div
-    className="relative rounded-2xl overflow-hidden shadow-xl flex items-center justify-center p-4 sm:p-6"
-    style={{ background: 'linear-gradient(135deg, #14532d 0%, #166534 50%, #16a34a 100%)' }}
-  >
-    {/* Patrón de puntos decorativo */}
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 pointer-events-none"
-      style={{
-        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px)',
-        backgroundSize: '28px 28px',
-      }}
-    />
-    <video
-      className={`relative z-10 rounded-xl shadow-2xl bg-black w-full ${
-        video.vertical ? 'aspect-[9/16]' : 'aspect-video'
-      }`}
-      style={video.vertical ? { maxWidth: 'min(400px, 45vh)' } : undefined}
-      src={video.src}
-      poster={video.poster}
-      controls
-      playsInline
-      preload="metadata"
-      aria-label={`Video del proyecto: ${title}`}
-    >
-      Tu navegador no soporta la reproducción de video.
-    </video>
-  </div>
-);
-
 export const ProjectDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -689,8 +755,13 @@ export const ProjectDetailPage = () => {
             {/* Galería / Video */}
             <div className="lg:col-span-7">
               {project.video ? (
-                /* ─ Video del proyecto ocupa el slot de la galería ─ */
-                <ProjectVideo video={project.video} title={project.title} />
+                /* ─ Video primero + fotos del proyecto en la misma galería ─ */
+                (() => {
+                  const allImages = project.imageUrl
+                    ? [project.imageUrl, ...(project.images ?? []).filter(img => img !== project.imageUrl)]
+                    : (project.images ?? []);
+                  return <GalleryView key={project.id} video={project.video} images={allImages} title={project.title} />;
+                })()
               ) : project.videoPlaceholder ? (
                 /* ─ Video placeholder ocupa el slot de la galería ─ */
                 <div className="space-y-4">
