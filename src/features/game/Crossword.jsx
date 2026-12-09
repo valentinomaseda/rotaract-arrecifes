@@ -278,7 +278,7 @@ export default function Crossword() {
               ¡Excelente!
             </h2>
             <p className="font-montserrat text-gray-500 text-sm leading-relaxed mb-6">
-              Completaste el crucigrama de la semana. ¡Hasta el próximo juego!
+              Completaste el crucigrama. ¡Hasta el próximo juego!
             </p>
 
             <div className="flex flex-col gap-2.5">

@@ -35,10 +35,10 @@ function EmptyState() {
 
       <div className="space-y-2 max-w-xs">
         <p className="font-garet text-lg text-gray-700 leading-snug">
-          Estamos preparando el juego de esta semana
+          Estamos preparando el juego
         </p>
         <p className="font-montserrat text-sm text-gray-400 leading-relaxed">
-          Volvé pronto. Publicamos un nuevo desafío cada semana.
+          Volvé pronto. Publicamos nuevos desafíos periódicamente.
         </p>
       </div>
     </div>

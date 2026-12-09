@@ -92,7 +92,7 @@ export function GamePage() {
   };
 
   const gameTypeLabel   = GAME_LABELS[activeGameConfig?.type]       ?? 'Juego';
-  const gameDescription = GAME_DESCRIPTIONS[activeGameConfig?.type] ?? '¡El desafío de esta semana te espera!';
+  const gameDescription = GAME_DESCRIPTIONS[activeGameConfig?.type] ?? '¡El desafío te espera!';
 
   const showCrosswordInstructions =
     status === 'found' && activeGameConfig?.type === 'crossword';
@@ -137,13 +137,12 @@ export function GamePage() {
           </span>
 
           <h1 className="font-garet text-4xl md:text-5xl lg:text-6xl leading-tight">
-            Juego de{' '}
             <span style={{
               background: 'linear-gradient(90deg, #d41367, #ff6eb0)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-            }}>la Semana</span>
+            }}>Juego</span>
           </h1>
           <p className="font-montserrat text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
             {gameDescription}
@@ -247,7 +246,7 @@ export function GamePage() {
         <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
-        El juego se actualiza cada semana. ¡Volvé pronto!
+        El juego se actualiza periódicamente. ¡Volvé pronto!
       </p>
 
     </div>
