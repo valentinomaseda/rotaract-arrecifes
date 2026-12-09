@@ -17,7 +17,7 @@ const Navbar = () => {
     { href: '/', label: 'Inicio', sectionId: null },
     { href: '/empleos', label: 'Bolsa de trabajo', isDirectRoute: true },
     { href: '/capacitaciones', label: 'Capacitaciones', isDirectRoute: true },
-    { href: '/juego', label: 'Juego semanal', isDirectRoute: true },
+    { href: '/juego', label: 'Juego', isDirectRoute: true },
     { href: '/proyectos', label: 'Proyectos', isDirectRoute: true },
     { href: '#quienes-somos', label: 'Quiénes somos', sectionId: 'quienes-somos' },
   ];
