@@ -1,5 +1,18 @@
 export const jobsData = [
   {
+    id: 'job-022',
+    title: 'Administrativo de Postventa',
+    company: 'Grupo Loughlin',
+    category: 'Administración / Oficina',
+    type: 'Tiempo completo',
+    modality: 'Presencial',
+    description: 'Grupo Loughlin, Asesores de Seguros, quiere sumar personas a su equipo de trabajo en su oficina de Arrecifes para el puesto de Administrativo de Postventa. Horario comercial. Postulaciones exclusivamente por mail enviando tu CV.',
+    requirements: [],
+    schedule: 'Horario comercial',
+    location: 'Arrecifes',
+    applyVia: 'mailto:info@grupoloughlin.com.ar?subject=Postulación%20-%20Administrativo%20de%20Postventa',
+  },
+  {
     id: 'job-019',
     title: 'Coordinador Técnico',
     company: 'SELUCOM',
